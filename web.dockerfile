@@ -1,8 +1,8 @@
-from golang:1.24.4 as builder
+from golang:1.26.0 as builder
 WORKDIR /app
-COPY go.mod ./
-# RUN go mod download
+COPY go.mod go.sum ./
+RUN go mod download
 COPY . . 
 RUN echo "building version: $APP_VERSION"
-RUN cd /app/features/cmd && go build -o /app/server
+RUN cd /app/internals/cmd && go build -o /app/server
 CMD ["./server"]

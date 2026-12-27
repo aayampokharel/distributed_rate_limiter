@@ -7,6 +7,13 @@ services:
         APP_VERSION: ${APP_VERSION}
     ports:
       - "${APP_PORT}:${APP_PORT}"
-    
+    depends_on:
+      - valkey
     env_file:
       - .env
+
+  valkey:
+    image: valkey/valkey:9.2-alpine3.25
+    container_name: rate-limiter-valkey
+    ports:
+      - "6379:6379"
