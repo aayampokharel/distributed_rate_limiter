@@ -1,0 +1,12 @@
+services: 
+  api:
+    build:
+       context: . 
+       dockerfile: web.dockerfile
+       args:
+        APP_VERSION: ${APP_VERSION}
+    ports:
+      - "${APP_PORT}:${APP_PORT}"
+    
+    env_file:
+      - .env
